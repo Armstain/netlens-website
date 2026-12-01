@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · NetLens</title>
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../" aria-label="NetLens home"><img src="../assets/icon.svg" alt="" width="22" height="22"><span class="brand-name">NetLens</span><span class="brand-tag">playground</span></a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="../welcome/">Tutorial</a>
+    <a href="./" aria-current="page">Privacy</a>
+    <a href="https://github.com/Armstain/NetLens">GitHub</a>
+  </nav>
+</header>
+
+<main id="main" class="prose">
+  <h1>Privacy</h1>
+  <p class="muted">Short version: NetLens keeps everything in your browser. Nothing is sent anywhere unless you turn on AI access, and even then it only talks to a process on your own machine.</p>
+
+  <h2>What the extension stores</h2>
+  <ul>
+    <li><strong>Captured requests</strong> live in memory in the tab while it's open, and saved sessions go to the extension's IndexedDB in your browser profile.</li>
+    <li><strong>Settings</strong>, decoding rules and filter choices are kept in the extension's local storage.</li>
+    <li>Response overrides last until you remove them or close the tab.</li>
+  </ul>
+  <p>You can delete saved sessions from the panel (clock icon → Clear all). Removing the extension deletes all of it.</p>
+
+  <h2>What it sends</h2>
+  <p>Nothing. NetLens has no server, no account, no analytics and no crash reporting.</p>
+  <p>The one exception is something you turn on yourself: <strong>AI access (MCP)</strong>. It's off by default. When it's on, the extension connects to a small server you run on <code>127.0.0.1</code>, so an AI agent in your editor can read captures. Both sides prove they share a token before any data moves, and <code>Authorization</code>, <code>Cookie</code>, <code>Set-Cookie</code> and API-key headers are redacted unless the agent asks for them. What that agent then does with the data is up to the AI client you connected.</p>
+
+  <h2>Replays</h2>
+  <p>When you replay a request, the page sends it to the same server it came from, with the page's own session. That's the same traffic the page could have sent itself.</p>
+
+  <h2>This website</h2>
+  <p>This site collects nothing. There are no cookies, no analytics and no third-party scripts. The tutorial keeps your progress in <code>localStorage</code> on your device; <em>Reset progress</em> clears it. Its mock API runs in a service worker in your browser. The WebSocket lesson connects to a public echo server only when you press <em>Open socket</em>.</p>
+
+  <div class="callout small">Source code for the extension and this site is public. If something here doesn't match what the code does, please <a href="https://github.com/Armstain/NetLens/issues">open an issue</a>.</div>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <div><span class="brand-name">NetLens</span> · MIT licensed · <span class="collects-nothing">This site collects nothing.</span></div>
+    <nav aria-label="Footer"><a href="../welcome/">Tutorial</a><a href="./">Privacy</a><a href="../uninstall/">Uninstall</a><a href="https://github.com/Armstain/NetLens">GitHub</a></nav>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

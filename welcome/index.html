@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome to NetLens · Playground</title>
+<meta name="description" content="A five-minute hands-on tour of NetLens. Every lesson fires a real request you can watch in the side panel.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#chapters">Skip to lesson</a>
+<header class="site-header">
+  <a class="brand" href="../" aria-label="NetLens home">
+    <img src="../assets/icon.svg" alt="" width="22" height="22">
+    <span class="brand-name">NetLens</span>
+    <span class="brand-tag" id="hdr-version">playground</span>
+  </a>
+  <div class="site-nav">
+    <span class="pill" data-ext-status role="status">Checking for NetLens…</span>
+  </div>
+</header>
+
+<div id="ext-banner" class="banner" role="alert" hidden>
+  <p><strong>NetLens isn't active on this tab: reload the page.</strong> If you installed it a moment ago, tabs that were already open need a reload before it can see them.</p>
+  <div class="btn-row">
+    <button class="btn btn-sm btn-primary" type="button" id="btn-reload">Reload page</button>
+    <a class="btn btn-sm" href="../#install">Install NetLens</a>
+  </div>
+</div>
+<div id="sw-banner" class="banner" role="alert" hidden>
+  <p><strong>The practice API couldn't start.</strong> It runs in a service worker, which this browser blocked (private windows in Firefox do this). Requests will still show up in NetLens, but they'll come back 404.</p>
+</div>
+
+<div class="wl">
+  <nav class="rail-nav" aria-label="Tutorial chapters">
+    <p class="rail-progress"><span>Progress</span><span id="rail-count">0 / 14</span></p>
+    <div class="rail-bar" aria-hidden="true"><span id="rail-bar-fill"></span></div>
+    <ol class="rail-list" id="rail-list"></ol>
+    <div class="rail-tools">
+      <button class="btn btn-sm" type="button" id="btn-skip">Skip chapter</button>
+      <button class="btn btn-sm btn-ghost" type="button" id="btn-reset">Reset progress</button>
+    </div>
+  </nav>
+
+  <main id="chapters" tabindex="-1">
+
+<!-- ================================================================ 0 -->
+<section class="chapter" id="ch-0" data-title="Welcome" aria-labelledby="h-0">
+  <div class="chapter-kicker">Chapter 0</div>
+  <h1 id="h-0" tabindex="-1">You just installed NetLens.</h1>
+  <p class="intro">This page makes real API calls. Each lesson has a button: press it and watch the request land in your NetLens side panel. It takes about five minutes. <span id="ver-line" hidden>You're on version <code id="ver"></code>.</span></p>
+
+  <div class="demo">
+    <div class="demo-label"><span>Your browser toolbar</span><span>top right</span></div>
+    <div class="btn-row" style="gap:14px">
+      <div class="toolbar-mock" aria-hidden="true">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg></span>
+        <span class="hl" id="mock-puzzle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M10 3h4v3a2 2 0 1 0 4 0V3h3v7h-3a2 2 0 1 0 0 4h3v7h-7v-3a2 2 0 1 0-4 0v3H3v-7h3a2 2 0 1 0 0-4H3V3z"/></svg></span>
+        <span><img src="../assets/icon.svg" alt="" width="16" height="16"></span>
+      </div>
+      <p class="small muted" style="margin:0;flex:1 1 240px"><strong>Chrome:</strong> the puzzle piece lists your extensions; the pin keeps NetLens visible. <strong>Firefox:</strong> open the extensions button, then the gear next to NetLens → Pin to Toolbar.</p>
+    </div>
+  </div>
+
+  <h2 class="steps-title">Try it</h2>
+  <ol class="steps">
+    <li class="step" data-step="c0-pin" data-confirm="Pinned">
+      <div class="txt"><p>Pin NetLens to the toolbar.</p><p class="hint">Click the puzzle-piece icon at the top right, then the pin next to NetLens.</p></div>
+    </li>
+    <li class="step" data-step="c0-open" data-confirm="Panel is open" data-pointer="edge">
+      <div class="txt"><p>Click the NetLens icon to open the side panel.</p><p class="hint">It opens on the right edge of the window. Keep it open for the rest of the tutorial.</p></div>
+    </li>
+  </ol>
+  <p class="note">Rows in the panel already? Those are calls this page made while loading. That's the next chapter.</p>
+</section>
+
+<!-- ================================================================ 1 -->
+<section class="chapter" id="ch-1" data-title="Live capture" aria-labelledby="h-1" hidden>
+  <div class="chapter-kicker">Chapter 1</div>
+  <h1 id="h-1" tabindex="-1">Live capture</h1>
+  <p class="intro">Every fetch and XHR the page makes appears as a row the moment it finishes. Nothing to start, nothing to record.</p>
+
+  <div class="demo">
+    <div class="demo-label"><span>Demo · product catalog</span><span>fetch</span></div>
+    <div class="btn-row"><button class="btn btn-primary" type="button" id="btn-products"><span class="method">GET</span> Load products</button></div>
+    <div id="products-out" class="table-wrap" style="margin-top:12px"></div>
+    <div class="page-result" id="r-products" aria-live="polite"></div>
+  </div>
+
+  <p class="note">The coloured rail on each row is the status: <span class="s2">emerald</span> for 2xx, <span class="s3">amber</span> for 3xx, <span class="s4">red</span> for 4xx, 5xx and failed calls. The number on the right is how long it took. This mock API adds 150 to 900 ms so the timings look real.</p>
+
+  <h2 class="steps-title">Try it</h2>
+  <ol class="steps">
+    <li class="step" data-step="c1-fire" data-auto data-target="btn-products"><div class="txt"><p>Press <strong>Load products</strong>.</p></div></li>
+    <li class="step" data-step="c1-row" data-confirm="I see it" data-pointer="edge"><div class="txt"><p>Find the new <code>GET /api/products</code> row: green rail, <code>200</code>, a time in ms.</p></div></li>
+    <li class="step" data-step="c1-boot" data-confirm="They're there"><div class="txt"><p>Close the panel, reload this page, then open the panel again.</p><p class="hint"><code>GET /api/config</code> and <code>GET /api/products</code> from page start are already listed. NetLens records from the first byte whether the panel is open or not; DevTools would make you reload with it open.</p></div></li>
+  </ol>
+</section>
+
+<!-- ================================================================ 2 -->
+<section class="chapter" id="ch-2" data-title="Filter and search" aria-labelledby="h-2" hidden>
+  <div class="chapter-kicker">Chapter 2</div>
+  <h1 id="h-2" tabindex="-1">Filter and search</h1>
+  <p class="intro">Real pages make dozens of calls. The filter box narrows them down by URL, method, headers or body text.</p>
+
+  <div class="demo">
+    <div class="demo-label"><span>Demo · a busy page</span><span>fetch + XHR</span></div>
+    <div class="btn-row"><button class="btn btn-primary" type="button" id="btn-burst">Fire a burst <span class="method">×6</span></button></div>
+    <div class="page-result" id="r-burst" aria-live="polite"></div>
+  </div>
+
+  <h2 class="steps-title">Try it</h2>
+  <ol class="steps">
+    <li class="step" data-step="c2-burst" data-auto data-target="btn-burst"><div class="txt"><p>Press <strong>Fire a burst</strong>: users, orders, GraphQL, a 404 and a 500.</p></div></li>
+    <li class="step" data-step="c2-text" data-confirm="Done"><div class="txt"><p>Type <code>orders</code> in the filter box.</p><p class="hint">Bodies are searched too: <code>sam@example.com</code> finds the users response.</p></div></li>
+    <li class="step" data-step="c2-regex" data-confirm="Done"><div class="txt"><p>Try a regex: <code>/users|graphql/</code></p><p class="hint">Wrap a pattern in slashes. Clear the box when you're done.</p></div></li>
+    <li class="step" data-step="c2-tabs" data-confirm="Done"><div class="txt"><p>Switch between <strong>All</strong>, <strong>API</strong> and <strong>Console</strong>.</p><p class="hint">API hides page assets such as images and fonts. Console holds the page's captured console output.</p></div></li>
+    <li class="step" data-step="c2-errors" data-confirm="Found them"><div class="txt"><p>Spot the failures: the red rows are the <code>404</code> and the <code>500</code>.</p><p class="hint">To see only failures in one list, turn on <strong>Diagnostics</strong> under Settings → General → toolbar items. It collects failed requests, console errors and slow calls.</p></div></li>
+    <li class="step" data-step="c2-pause" data-confirm="Done"><div class="txt"><p>Press <strong>Pause</strong>, fire another burst, and see that nothing new arrives. Resume, then <strong>Clear</strong>.</p></div></li>
+  </ol>
+</section>
+
+<!-- ================================================================ 3 -->
+<section class="chapter" id="ch-3" data-title="Inspect a request" aria-labelledby="h-3" hidden>
+  <div class="chapter-kicker">Chapter 3</div>
+  <h1 id="h-3" tabindex="-1">Inspect a request</h1>
+  <p class="intro">Expand any row to read its headers, payload and response, with JSON pretty-printed.</p>
+
+  <div class="demo">
+    <div class="demo-label"><span>Demo · profile and search</span><span>XHR + GraphQL</span></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" type="button" id="btn-user"><span class="method">GET</span> Load profile</button>
+      <button class="btn" type="button" id="btn-gql"><span class="method">POST</span> GraphQL search</button>
+    </div>
+    <dl class="kv" id="user-out" style="margin-top:12px"></dl>
+    <div class="page-result" id="r-inspect" aria-live="polite"></div>
+  </div>
+
+  <h2 class="steps-title">Try it</h2>
+  <ol class="steps">
+    <li class="step" data-step="c3-fire" data-auto data-target="btn-user"><div class="txt"><p>Press <strong>Load profile</strong> and <strong>GraphQL search</strong>.</p></div></li>
+    <li class="step" data-step="c3-expand" data-confirm="Done"><div class="txt"><p>Click the <code>POST /api/graphql</code> row to expand it.</p><p class="hint">Look at the request payload (query and variables), then the response. Nested JSON folds open and closed.</p></div></li>
+    <li class="step" data-step="c3-copy" data-confirm="Copied"><div class="txt"><p>Press <strong>Copy cURL</strong> or <strong>Copy fetch</strong>.</p><p class="hint">On a real site that reproduces the call in a terminal or the console. Here the API lives in this page's service worker, so the copy only works from this tab.</p></div></li>
+  </ol>
+</section>
+
+<!-- ================================================================ 4 -->
+<section class="chapter" id="ch-4" data-title="Replay and diff" aria-labelledby="h-4" hidden>
+  <div class="chapter-kicker">Chapter 4</div>
+  <h1 id="h-4" tabindex="-1">Replay and diff</h1>
+  <p class="intro">Edit a captured request and send it again <strong>from this page</strong>, so it carries the page's session. Then compare the two responses.</p>
+
+  <div class="demo">
+    <div class="demo-label"><span>Demo · checkout</span><span>fetch · needs the session token</span></div>
+    <div class="btn-row" style="align-items:flex-end">
+      <div class="field" style="margin:0"><label for="order-product">Product</label>
+        <select class="input" id="order-product" style="width:auto">
+          <option value="p-204">Halo Noise-Cancelling Headphones</option>
+          <option value="p-517">Dockside USB-C Hub</option>
+          <option value="p-101">Aurora 14 Laptop</option>
+        </select></div>
+      <div class="field" style="margin:0;width:80px"><label for="order-qty">Qty</label><input class="input" id="order-qty" type="number" min="1" max="9" value="1"></div>
+      <button class="btn btn-primary" type="button" id="btn-order"><span class="method">POST</span> Place order</button>
+    </div>
+    <div class="page-result" id="r-order" aria-live="polite"></div>
+    <p class="small muted" style="margin:8px 0 0">Requests the mock server received: <span class="mono" id="order-counts">0 from this page · 0 replayed</span></p>
+  </div>
+
+  <h2 class="steps-title">Try it</h2>
+  <ol class="steps">
+    <li class="step" data-step="c4-post" data-auto data-target="btn-order"><div class="txt"><p>Press <strong>Place order</strong>.</p></div></li>
+    <li class="step" data-step="c4-open" data-confirm="Open"><div class="txt"><p>In the panel, expand the <code>POST /api/orders</code> row and press <strong>Replay</strong>.</p></div></li>
+    <li class="step" data-step="c4-send" data-auto><div class="txt"><p>Change the body, say <code>"qty": 3</code>, and press <strong>Send</strong>.</p><p class="hint">It goes out from this page with the same <code>Authorization</code> header. Delete that header and send again to get a <code>401</code>.</p></div></li>
+    <li class="step" data-step="c4-diff" data-confirm="Done"><div class="txt"><p>Read the diff between the original and the new response.</p><p class="hint">Only what changed is highlighted: the order id, quantity, line total, total and createdAt.</p></div></li>
+  </ol>
+</section>
+
+<!-- ================================================================ 5 -->
+<section class="chapter" id="ch-5" data-title="Response overrides" aria-labelledby="h-5" hidden>
+  <div class="chapter-kicker">Chapter 5</div>
+  <h1 id="h-5" tabindex="-1">Response overrides</h1>
+  <p class="intro">Hand the page a different response and see what it does with it. Empty lists and server errors are the usual suspects.</p>
+
+  <div class="demo">
+    <div class="demo-label"><span>Demo · product shelf</span><span>loaded on page start · GET /api/products</span></div>
+    <div id="shelf" aria-live="polite"></div>
+    <div class="btn-row" style="margin-top:10px"><button class="btn btn-sm" type="button" id="btn-shelf">Reload list</button></div>
+  </div>
+
+  <h2 class="steps-title">Try it</h2>
+  <ol class="steps">
+    <li class="step" data-step="c5-open" data-confirm="Open"><div class="txt"><p>In the panel, expand the <code>GET /api/products</code> row and press <strong>Replay</strong>.</p></div></li>
+    <li class="step" data-step="c5-edit" data-confirm="Edited"><div class="txt"><p>Under <strong>Response override</strong>, change the body to <code>{"items": [], "total": 0}</code>, or set the status to <code>500</code>.</p></div></li>
+    <li class="step" data-step="c5-push" data-auto><div class="txt"><p>Press <strong>Push &amp; reload</strong>.</p><p class="hint">The page reloads and the shelf shows its empty or error state. The row now has an <code>OVR</code> tag.</p></div></li>
+    <li class="step" data-step="c5-remove" data-auto><div class="txt"><p>Remove the override: Replay panel → <strong>Active in this tab</strong> → remove it, or <strong>Remove all &amp; reload</strong>.</p></div></li>
+  </ol>
+  <p class="note"><strong>fetch</strong> overrides never reach the server, for any method, so they're handy for GraphQL. <strong>XHR</strong> overrides only apply to GET, so an override can't hide a POST that really changed data. Overrides last across reloads until you remove them or close the tab.</p>
+</section>
+
+<!-- ================================================================ 6 -->
+<section class="chapter" id="ch-6" data-title="Decode" aria-labelledby="h-6" hidden>
+  <div class="chapter-kicker">Chapter 6</div>
+  <h1 id="h-6" tabindex="-1">Decode</h1>
+  <p class="intro">APIs often pack data into Base64, JWTs or compressed strings. NetLens decodes them next to the raw value.</p>
+
+  <div class="demo">
+    <div class="demo-label"><span>Demo · account</span><span>fetch</span></div>
+    <div class="btn-row"><button class="btn btn-primary" type="button" id="btn-account"><span class="method">GET</span> Load account</button></div>
+    <dl class="kv" id="account-out" style="margin-top:12px"></dl>
+    <div class="page-result" id="r-account" aria-live="polite"></div>
+  </div>
+
+  <h2 class="steps-title">Try it</h2>
+  <ol class="steps">
+    <li class="step" data-step="c6-fire" data-auto data-target="btn-account"><div class="txt"><p>Press <strong>Load account</strong>. The page shows the raw values; they're unreadable on purpose.</p></div></li>
+    <li class="step" data-step="c6-auto" data-confirm="Decoded"><div class="txt"><p>Expand the row and open the <strong>Decoded</strong> tab.</p><p class="hint"><code>profile</code> is Base64, <code>token</code> a JWT, <code>prefs</code> LZString. A plain label means it decoded to valid JSON; <strong>Possibly …</strong> means readable text that could be chance.</p></div></li>
+    <li class="step" data-step="c6-hand" data-confirm="Done"><div class="txt"><p>Paste this into <strong>Decode a value by hand</strong> and leave it on Auto detect:</p>
+      <div class="codeblock" style="margin-top:6px"><pre id="hand-value"></pre><button class="btn btn-sm copy" type="button" data-copy="hand-value">Copy</button></div></div></li>
+    <li class="step" data-step="c6-rule" data-confirm="Saved"><div class="txt"><p>On any decoded result, press <strong>Save as rule</strong>.</p><p class="hint">The form opens prefilled with the steps, a sample and a URL pattern such as <code id="rule-pattern">example.com/api/account*</code>, so the rule only runs on this API.</p></div></li>
+  </ol>
+</section>
+
+<!-- ================================================================ 7 -->
+<section class="chapter" id="ch-7" data-title="Reveal API source" aria-labelledby="h-7" hidden>
+  <div class="chapter-kicker">Chapter 7 · <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></div>
+  <h1 id="h-7" tabindex="-1">Reveal API source</h1>
+  <p class="intro">Point at a value on the page and NetLens tells you which response, and which JSON field, it came from.</p>
+
+  <div class="demo">
+    <div class="demo-label"><span>Demo · featured products</span><span>XHR</span></div>
+    <div class="btn-row"><button class="btn btn-primary" type="button" id="btn-featured"><span class="method">GET</span> Load featured</button></div>
+    <div class="cards" id="featured" style="margin-top:12px"></div>
+    <div class="page-result" id="r-featured" aria-live="polite"></div>
+  </div>
+
+  <h2 class="steps-title">Try it</h2>
+  <ol class="steps">
+    <li class="step" data-step="c7-fire" data-auto data-target="btn-featured"><div class="txt"><p>Press <strong>Load featured</strong>.</p></div></li>
+    <li class="step" data-step="c7-name" data-confirm="Done"><div class="txt"><p>Press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> (or the Reveal icon in the panel) and click a product name.</p><p class="hint">You get the request, the JSON path and a <strong>High</strong> confidence: it's an exact match.</p></div></li>
+    <li class="step" data-step="c7-format" data-confirm="Done"><div class="txt"><p>Now pick a price and a date.</p><p class="hint"><code>$1,299.00</code> matches the number <code>1299</code>; <code>Sep 21, 2026</code> matches <code>"2026-09-21"</code>. Formatted matches score lower than exact ones.</p></div></li>
+    <li class="step" data-step="c7-img" data-confirm="Done"><div class="txt"><p>Pick a product image.</p><p class="hint">It matches through the image's <code>src</code> attribute.</p></div></li>
+    <li class="step" data-step="c7-none" data-confirm="Done"><div class="txt"><p>Pick <strong>Free returns for 30 days</strong>.</p><p class="hint">That text is written into this page's HTML, not fetched. NetLens says nothing matched instead of guessing.</p></div></li>
+  </ol>
+</section>
+
+<!-- ================================================================ 8 -->
+<section class="chapter" id="ch-8" data-title="Inspect CSS" aria-labelledby="h-8" hidden>
+  <div class="chapter-kicker">Chapter 8 · <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd></div>
+  <h1 id="h-8" tabindex="-1">Inspect CSS</h1>
+  <p class="intro">Hover anything to read the CSS the page actually wrote. Not the 340 properties the browser computes: just the handful someone authored.</p>
+
+  <div class="demo">
+    <div class="demo-label"><span>Demo · a styled card</span><span>flex · ::before · :hover · :focus-visible · @media</span></div>
+    <a class="specimen" href="#ch-8" id="specimen">
+      <span class="sp-icon" aria-hidden="true">{ }</span>
+      <span><span class="sp-title">Release notes</span><br><span class="sp-sub">Hover me, or Tab to me for the focus style.</span></span>
+    </a>
+  </div>
+
+  <h2 class="steps-title">Try it</h2>
+  <ol class="steps">
+    <li class="step" data-step="c8-hover" data-confirm="Done"><div class="txt"><p>Press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> (or the crosshair icon) and hover the card.</p><p class="hint">The panel updates live as you move.</p></div></li>
+    <li class="step" data-step="c8-lock" data-confirm="Done"><div class="txt"><p>Click the card to lock it, then copy the rule.</p></div></li>
+    <li class="step" data-step="c8-state" data-confirm="Done"><div class="txt"><p>Find the <code>::before</code> section and the <code>:hover</code> and <code>:focus-visible</code> rules.</p><p class="hint">State rules are read from the stylesheet. The hover rule sits inside <code>@media (hover: hover)</code>, and copying keeps that wrapper.</p></div></li>
+    <li class="step" data-step="c8-palette" data-confirm="Done"><div class="txt"><p>Press the palette icon to scan this page's fonts and colours, then try <strong>Pick color</strong>.</p><p class="hint">The eyedropper grabs any pixel on screen and copies its hex.</p></div></li>
+  </ol>
+</section>
+
+<!-- ================================================================ 9 -->
+<section class="chapter" id="ch-9" data-title="Page toast" aria-labelledby="h-9" hidden>
+  <div class="chapter-kicker">Chapter 9</div>
+  <h1 id="h-9" tabindex="-1">Page toast</h1>
+  <p class="intro">An optional toast on the page itself, so you notice failed calls with the panel closed. It's off until you turn it on.</p>
+
+  <div class="demo">
+    <div class="demo-label"><span>Demo · things going wrong</span><span>fetch</span></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" type="button" id="btn-fail"><span class="method">GET</span> Daily report <span class="s4">500</span></button>
+      <button class="btn" type="button" id="btn-offline"><span class="method">GET</span> Dead endpoint <span class="s0">failed</span></button>
+    </div>
+    <div class="page-result" id="r-fail" aria-live="polite"></div>
+  </div>
+
+  <h2 class="steps-title">Try it</h2>
+  <ol class="steps">
+    <li class="step" data-step="c9-enable" data-confirm="Turned on"><div class="txt"><p>In the panel, open Settings (gear) → <strong>Toasts</strong> and press the <strong>4xx / 5xx / failed</strong> preset.</p><p class="hint">That switches toasts on for failures. <strong>Send test toast</strong> shows you one straight away.</p></div></li>
+    <li class="step" data-step="c9-close" data-confirm="Closed" data-pointer="edge"><div class="txt"><p>Close the side panel.</p></div></li>
+    <li class="step" data-step="c9-fire" data-auto data-target="btn-fail"><div class="txt"><p>Press <strong>Daily report</strong> three times.</p><p class="hint">The repeats fold into one toast with a <code>×3</code> counter. <span id="fail-count" class="mono"></span></p></div></li>
+    <li class="step" data-step="c9-expand" data-confirm="Done"><div class="txt"><p>Click the toast to expand its body, then press <kbd>Esc</kbd> to clear the stack.</p><p class="hint">Try <strong>Dead endpoint</strong> too: network failures toast even though there's no response.</p></div></li>
+  </ol>
+</section>
+
+<!-- ================================================================ 10 -->
+<section class="chapter" id="ch-10" data-title="Sockets and console" aria-labelledby="h-10" hidden>
+  <div class="chapter-kicker">Chapter 10</div>
+  <h1 id="h-10" tabindex="-1">Sockets and console</h1>
+  <p class="intro">Long-lived connections get one row each, with their frames nested inside. Console output gets its own tab.</p>
+
+  <div class="demo">
+    <div class="demo-label"><span>WebSocket · echo server</span><span id="ws-url" class="mono">wss://echo.websocket.org</span></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" type="button" id="btn-ws-open">Open socket</button>
+      <input class="input" id="ws-msg" type="text" value='{"type":"ping","seq":1}' aria-label="Message to send" style="flex:1 1 180px;width:auto">
+      <button class="btn" type="button" id="btn-ws-send" disabled>Send</button>
+      <button class="btn btn-ghost" type="button" id="btn-ws-close" disabled>Close</button>
+    </div>
+    <div class="socket-log" id="ws-log" aria-live="polite"></div>
+  </div>
+
+  <div class="demo">
+    <div class="demo-label"><span>EventSource · price stream</span><span>GET /api/stream</span></div>
+    <div class="btn-row"><button class="btn" type="button" id="btn-sse">Start price stream</button><span class="small muted" id="sse-status"></span></div>
+  </div>
+
+  <div class="demo">
+    <div class="demo-label"><span>Console</span><span>logged by this page</span></div>
+    <div class="btn-row">
+      <button class="btn" type="button" id="btn-warn">console.warn</button>
+      <button class="btn" type="button" id="btn-error">console.error</button>
+      <button class="btn btn-ghost" type="button" id="btn-log">console.log</button>
+    </div>
+  </div>
+
+  <h2 class="steps-title">Try it</h2>
+  <ol class="steps">
+    <li class="step" data-step="c10-ws" data-auto data-target="btn-ws-open"><div class="txt"><p>Open the socket and send two messages.</p><p class="hint">No network? It's marked skipped after a few seconds, and you can carry on.</p></div></li>
+    <li class="step" data-step="c10-frames" data-confirm="Found it"><div class="txt"><p>Find the WebSocket row and expand it.</p><p class="hint">One row per connection, with ↑ sent and ↓ received counts and every frame underneath.</p></div></li>
+    <li class="step" data-step="c10-sse" data-auto data-target="btn-sse"><div class="txt"><p>Start the price stream. Its six events group under one SSE row.</p></div></li>
+    <li class="step" data-step="c10-log" data-auto data-target="btn-error"><div class="txt"><p>Press <strong>console.warn</strong> and <strong>console.error</strong>.</p></div></li>
+    <li class="step" data-step="c10-tab" data-confirm="Done"><div class="txt"><p>Open the <strong>Console</strong> tab and set the level menu to <strong>Errors</strong>.</p><p class="hint">NetLens captures every log type by default, including <code>console.log</code>. To keep only warnings and errors, turn off Settings → General → <strong>Capture all log types</strong>.</p></div></li>
+  </ol>
+</section>
+
+<!-- ================================================================ 11 -->
+<section class="chapter" id="ch-11" data-title="Saved sessions" aria-labelledby="h-11" hidden>
+  <div class="chapter-kicker">Chapter 11</div>
+  <h1 id="h-11" tabindex="-1">Saved sessions</h1>
+  <p class="intro">History is saved in your browser, so it survives closing the panel, navigating away and even closing the tab.</p>
+
+  <div class="demo">
+    <div class="demo-label"><span>Come back here</span><span>your progress is kept</span></div>
+    <p class="small" style="margin:0 0 8px">Copy this address before you close the tab, or reopen it with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> (<kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> on a Mac).</p>
+    <div class="codeblock"><pre id="return-url"></pre><button class="btn btn-sm copy" type="button" data-copy="return-url">Copy</button></div>
+  </div>
+
+  <h2 class="steps-title">Try it</h2>
+  <ol class="steps">
+    <li class="step" data-step="c11-close" data-auto><div class="txt"><p>Close the side panel, then close this tab and come back.</p><p class="hint">Ticks itself when you return.</p></div></li>
+    <li class="step" data-step="c11-open" data-confirm="Open"><div class="txt"><p>Open the panel and press the clock icon, <strong>Saved sessions</strong>.</p></div></li>
+    <li class="step" data-step="c11-find" data-confirm="Found it"><div class="txt"><p>Open the earlier session for this page. Every request from before is still there.</p><p class="hint">Sessions live in the extension's IndexedDB. <strong>Clear all</strong> deletes them.</p></div></li>
+  </ol>
+</section>
+
+<!-- ================================================================ 12 -->
+<section class="chapter" id="ch-12" data-title="AI access (MCP)" aria-labelledby="h-12" hidden>
+  <div class="chapter-kicker">Chapter 12 · optional</div>
+  <h1 id="h-12" tabindex="-1">AI access (MCP)</h1>
+  <p class="intro">Let the AI agent in your editor read NetLens's captures, so "check what <code>/api/orders</code> sent back" is something it can answer itself. Needs Node 18 or newer.</p>
+
+  <ul class="small muted" style="padding-left:1.2em;margin:0 0 16px">
+    <li>Off by default. Nothing changes until you turn it on.</li>
+    <li>Localhost only: the server listens on <code>127.0.0.1</code> and refuses connections that don't come from the extension.</li>
+    <li>Token-authenticated: both sides prove they hold the same token before any data moves.</li>
+    <li>Secrets redacted: <code>Authorization</code>, cookies and API-key headers are hidden unless the agent asks.</li>
+  </ul>
+
+  <h2 class="steps-title">Try it</h2>
+  <ol class="steps">
+    <li class="step" data-step="c12-token" data-confirm="Done"><div class="txt"><p>Print the server's token. The first run creates it.</p>
+      <div class="codeblock" style="margin-top:6px"><pre id="mcp-token">npx -y @armstain/netlens-mcp --token</pre><button class="btn btn-sm copy" type="button" data-copy="mcp-token">Copy</button></div></div></li>
+    <li class="step" data-step="c12-add" data-confirm="Done"><div class="txt"><p>Register the server with your AI client. Claude Code:</p>
+      <div class="codeblock" style="margin-top:6px"><pre id="mcp-add">claude mcp add netlens -- npx -y @armstain/netlens-mcp</pre><button class="btn btn-sm copy" type="button" data-copy="mcp-add">Copy</button></div>
+      <p class="hint">Cursor, Claude Desktop and others take this in their MCP config:</p>
+      <div class="codeblock" style="margin-top:6px"><pre id="mcp-json">{ "mcpServers": { "netlens": { "command": "npx", "args": ["-y", "@armstain/netlens-mcp"] } } }</pre><button class="btn btn-sm copy" type="button" data-copy="mcp-json">Copy</button></div></div></li>
+    <li class="step" data-step="c12-connect" data-confirm="Connected"><div class="txt"><p>In NetLens, open Settings → <strong>AI access (MCP)</strong>, turn it on and paste the token.</p><p class="hint">It shows <span class="s2">● connected</span> once your AI client is running. Replays and overrides from the agent stay off unless you tick them.</p></div></li>
+  </ol>
+  <p class="note">Changed your mind later? <a href="../uninstall/">Here's how to remove it.</a></p>
+</section>
+
+<!-- ================================================================ 13 -->
+<section class="chapter" id="ch-13" data-title="Finish" aria-labelledby="h-13" hidden>
+  <div class="chapter-kicker">Chapter 13</div>
+  <h1 id="h-13" tabindex="-1">That's NetLens.</h1>
+  <p class="intro">Here's what you covered. Anything unticked is one click away.</p>
+
+  <div class="demo">
+    <div class="demo-label"><span>Your progress</span><span id="finish-count"></span></div>
+    <ul class="steps" id="finish-list"></ul>
+  </div>
+
+  <div class="demo">
+    <div class="demo-label"><span>Keyboard shortcuts</span></div>
+    <dl class="kv" style="font-size:13.5px;gap:8px 18px">
+      <dt><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></dt><dd>Reveal API source: pick a value on the page</dd>
+      <dt><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd></dt><dd>Inspect CSS: pick an element on the page</dd>
+    </dl>
+    <p class="small muted" style="margin:10px 0 0">Change them at <code>chrome://extensions/shortcuts</code>. In Firefox: <code>about:addons</code> → gear → Manage Extension Shortcuts.</p>
+  </div>
+
+  <div class="btn-row">
+    <a class="btn btn-primary" href="https://github.com/Armstain/NetLens"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>Star on GitHub</a>
+    <a class="btn" href="https://github.com/Armstain/NetLens/blob/main/CHANGELOG.md">Changelog</a>
+    <a class="btn" href="https://github.com/Armstain/NetLens/issues">Report an issue</a>
+  </div>
+</section>
+
+    <div class="chapter-foot" id="chapter-foot">
+      <button class="btn" type="button" id="btn-prev">← Back</button>
+      <span class="done-badge" id="done-badge" hidden><svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Chapter done</span>
+      <button class="btn btn-primary" type="button" id="btn-next">Next →</button>
+    </div>
+
+    <details class="mock-dock">
+      <summary>Practice API settings</summary>
+      <p style="margin:8px 0 0">Every <code>/api/*</code> call on this site is answered by a service worker in your browser. Nothing leaves your machine.</p>
+      <div class="row">
+        <label class="toggle"><input type="checkbox" id="opt-latency" checked> Realistic latency (150 to 900 ms)</label>
+        <label class="toggle"><input type="checkbox" id="opt-break"> Make <code>GET /api/users</code> return 500</label>
+      </div>
+    </details>
+  </main>
+</div>
+
+<div class="edge-pointer" id="edge-pointer" aria-hidden="true">
+  <span>Side panel opens here</span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+</div>
+<div class="toolbar-pointer" id="toolbar-pointer" aria-hidden="true">
+  <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+  <span class="bubble">Puzzle piece is up here. Pin NetLens.</span>
+</div>
+
+<template id="tpl-card">
+  <article class="pcard">
+    <img alt="" width="200" height="180" loading="lazy">
+    <div class="body">
+      <h3 class="name"></h3>
+      <div class="price"></div>
+      <div class="date"></div>
+      <span class="badge">Free returns for 30 days</span>
+    </div>
+  </article>
+</template>
+
+<footer class="site-footer">
+  <div class="inner">
+    <div><span class="brand-name">NetLens</span> · MIT licensed · <span class="collects-nothing">This site collects nothing.</span></div>
+    <nav aria-label="Footer"><a href="../">Home</a><a href="../privacy/">Privacy</a><a href="../uninstall/">Uninstall</a><a href="https://github.com/Armstain/NetLens">GitHub</a></nav>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/welcome.js" defer></script>
+</body>
+</html>

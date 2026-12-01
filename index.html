@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-root="./">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NetLens: see a page's API calls without DevTools</title>
+<meta name="description" content="NetLens is a free, open-source Chrome and Firefox extension that shows a page's API calls in the browser side panel. No DevTools needed.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="./" aria-label="NetLens home">
+    <img src="assets/icon.svg" alt="" width="22" height="22">
+    <span class="brand-name">NetLens</span>
+    <span class="brand-tag">playground</span>
+  </a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="welcome/">Tutorial</a>
+    <a href="privacy/">Privacy</a>
+    <a href="https://github.com/Armstain/NetLens">GitHub</a>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero" aria-labelledby="hero-title">
+    <div>
+      <p class="eyebrow">Free · open source · MIT</p>
+      <h1 id="hero-title">See a page's API calls without opening DevTools.</h1>
+      <p class="lede">NetLens puts every fetch, XHR, WebSocket and console error of the page you're on into the browser's side panel. Payloads, responses and headers, one click away.</p>
+      <div class="install-row" id="install">
+        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/netlens/PLACEHOLDER_EXTENSION_ID">Add to Chrome</a>
+        <a class="btn" href="https://addons.mozilla.org/firefox/addon/netlens/">Add to Firefox</a>
+        <a class="btn btn-ghost" href="welcome/">Try the tutorial →</a>
+      </div>
+      <p class="meta-line">No account. No telemetry. Captures stay in your browser.</p>
+    </div>
+
+    <figure style="margin:0">
+      <div class="panel-mock" role="img" aria-label="Illustration of the NetLens side panel listing five requests with green, amber and red status rails">
+        <div class="pm-top"><span>NetLens</span><span>v7.5</span></div>
+        <div class="pm-filter">Filter by URL, method, message, or /regex/…</div>
+        <div class="pm-row"><span class="rail r2"></span><span class="m">GET</span><span class="u">/api/products</span><span class="s2">200</span><span class="t">412ms</span></div>
+        <div class="pm-row"><span class="rail r2"></span><span class="m">POST</span><span class="u">/api/graphql</span><span class="s2">200</span><span class="t">238ms</span></div>
+        <div class="pm-row"><span class="rail r3"></span><span class="m">GET</span><span class="u">/login</span><span class="s3">302</span><span class="t">96ms</span></div>
+        <div class="pm-row"><span class="rail r4"></span><span class="m">GET</span><span class="u">/api/users</span><span class="s4">500</span><span class="t">811ms</span></div>
+        <div class="pm-row"><span class="rail r2"></span><span class="m">WS</span><span class="u">wss://feed.example.com · 14 frames</span><span class="s2">open</span><span class="t"></span></div>
+      </div>
+      <figcaption class="pm-caption">Illustration. The tutorial uses the real panel.</figcaption>
+    </figure>
+  </section>
+
+  <section class="section" aria-labelledby="why-title">
+    <h2 id="why-title">Why not just DevTools?</h2>
+    <p class="sub">NetLens doesn't replace DevTools. It covers the things DevTools makes awkward. If F12 already does what you need, use F12.</p>
+    <ul class="why">
+      <li><strong>Load-time calls are already there</strong><span>The Network tab only records while it's open. NetLens captures from the first byte, so you never reload to see what happened.</span></li>
+      <li><strong>Click a value, find its source</strong><span>Pick a price or a name on the page and see which response, and which JSON field, it came from.</span></li>
+      <li><strong>Replay with the real session</strong><span>Edit a request and resend it from the page itself, with its cookies and tokens. Then diff the new response against the old one.</span></li>
+      <li><strong>Decoded inline</strong><span>Base64, JWT, LZString and your own encodings are decoded next to the raw value.</span></li>
+      <li><strong>Your AI agent can read it</strong><span>Optional, local-only MCP access lets the agent in your editor look up a request instead of asking you to.</span></li>
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="features-title">
+    <h2 id="features-title">What's in the panel</h2>
+    <div class="grid">
+      <div class="feature"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Live capture</h3><p>fetch, XHR, WebSocket, EventSource and console errors, with a status rail and timing on every row.</p></div>
+      <div class="feature"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Filter and search</h3><p>Search URLs, headers and bodies as plain text or <code>/regex/</code>. Pause, clear, switch to API or Console.</p></div>
+      <div class="feature"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4v6h6"/><path d="M20 12a8 8 0 1 0-2.3 5.7"/></svg>Replay and diff</h3><p>Edit and resend a call from the page, then compare the responses.</p></div>
+      <div class="feature"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg>Response overrides</h3><p>Hand the page an empty list or a 500 and see how it copes. Overridden fetch calls never reach the server.</p></div>
+      <div class="feature"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/></svg>Inspect CSS</h3><p>Hover an element to read only the CSS the page wrote, including hover and focus rules.</p></div>
+      <div class="feature"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg>Page toasts</h3><p>Optional toasts on the page for failed or slow calls, so you notice them with the panel closed.</p></div>
+    </div>
+
+    <div class="cta-band">
+      <div>
+        <h2 style="margin:0 0 4px">Already installed?</h2>
+        <p>The tutorial takes about five minutes. Every lesson uses the real panel on real requests.</p>
+      </div>
+      <a class="btn btn-primary" href="welcome/">Start the tutorial</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <div>
+      <div><span class="brand-name">NetLens</span> · MIT licensed · <span class="collects-nothing">This site collects nothing.</span></div>
+      <div class="small">No cookies, no analytics, no trackers.</div>
+    </div>
+    <nav aria-label="Footer">
+      <a href="welcome/">Tutorial</a>
+      <a href="privacy/">Privacy</a>
+      <a href="uninstall/">Uninstall</a>
+      <a href="https://github.com/Armstain/NetLens">GitHub</a>
+      <a href="https://github.com/Armstain/NetLens/issues">Issues</a>
+    </nav>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

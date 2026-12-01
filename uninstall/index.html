@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uninstall · NetLens</title>
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../" aria-label="NetLens home"><img src="../assets/icon.svg" alt="" width="22" height="22"><span class="brand-name">NetLens</span><span class="brand-tag">playground</span></a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="../welcome/">Tutorial</a>
+    <a href="../privacy/">Privacy</a>
+    <a href="https://github.com/Armstain/NetLens">GitHub</a>
+  </nav>
+</header>
+
+<main id="main" class="prose">
+  <h1>NetLens is uninstalled</h1>
+  <p class="muted">Removing the extension already deleted its captures, saved sessions, settings and decoding rules. If you set up AI access, two things live outside the browser and need removing by hand.</p>
+
+  <h2>1. Remove the MCP server from your AI client</h2>
+  <p>Claude Code:</p>
+  <div class="codeblock"><pre id="cmd-remove">claude mcp remove netlens</pre><button class="btn btn-sm copy" type="button" data-copy="cmd-remove">Copy</button></div>
+  <p>Cursor, Claude Desktop and other clients: delete the <code>"netlens"</code> entry under <code>mcpServers</code> in the client's MCP config file, then restart the client.</p>
+
+  <h2>2. Delete the token folder</h2>
+  <p>The server keeps its token in <code>~/.netlens-mcp</code>.</p>
+  <p>macOS and Linux:</p>
+  <div class="codeblock"><pre id="cmd-rm">rm -rf ~/.netlens-mcp</pre><button class="btn btn-sm copy" type="button" data-copy="cmd-rm">Copy</button></div>
+  <p>Windows (PowerShell):</p>
+  <div class="codeblock"><pre id="cmd-rm-win">Remove-Item -Recurse -Force "$HOME\.netlens-mcp"</pre><button class="btn btn-sm copy" type="button" data-copy="cmd-rm-win">Copy</button></div>
+  <p class="small muted">If you set <code>NETLENS_MCP_TOKEN</code> or <code>NETLENS_MCP_PORT</code> in your shell profile, remove those lines too.</p>
+
+  <h2>Tell us what went wrong?</h2>
+  <p>If NetLens got in your way, an <a href="https://github.com/Armstain/NetLens/issues">issue on GitHub</a> helps more than anything. No account on this site, no form, no tracking.</p>
+  <p><a class="btn" href="../">Back to NetLens</a></p>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <div><span class="brand-name">NetLens</span> · MIT licensed · <span class="collects-nothing">This site collects nothing.</span></div>
+    <nav aria-label="Footer"><a href="../welcome/">Tutorial</a><a href="../privacy/">Privacy</a><a href="./">Uninstall</a><a href="https://github.com/Armstain/NetLens">GitHub</a></nav>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
