@@ -33,7 +33,7 @@ The service worker needs HTTPS (or `localhost`). For local testing: `python3 -m 
 
 ## Before launch
 
-1. Replace the store links in `index.html` (search for `PLACEHOLDER_EXTENSION_ID` and `addons.mozilla.org`).
+1. Replace the store links in `index.html` (search for `PLACEHOLDER_EXTENSION_ID`).
 2. `404.html` links to `/` and `/welcome/`; on a GitHub Pages subpath, change them to include the repo name.
 3. Make the extension open the tutorial on install and this site on uninstall. NetLens doesn't do that yet; in `background.js`:
 
